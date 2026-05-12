@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carousel infinito</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #f7f6ff, #ffffff);
+  overflow: hidden;
+}
+
+/* CUADRO CENTRAL */
+.center-circle {
+  position: absolute;
+  width: 230px;
+  height: 460px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  border-radius: 10px;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.center-circle img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* POPUP */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  text-align: justify;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* CONTENEDOR */
+.wrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+/* TRACK */
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  animation: scroll 25s linear infinite;
+}
+
+/* ANIMACIÓN INFINITA REAL */
+@keyframes scroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+/* FILAS */
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 200px;
+}
+
+/* TARJETAS */
+.card {
+  width: 230px;
+  height: 300px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* POSICIONES */
+.left { transform: translateX(-100px); }
+.right { transform: translateX(90px); }
+
+</style>
+</head>
+
+<body>
+
+<!-- CUADRO CENTRAL -->
+<div class="center-circle">
+  <div>
+    <img src="img/1.jpeg" alt="foto">
+    <p>la mas concentida? 💖</p>
+    <button onclick="openPopup()">Ver mensaje</button>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <span onclick="closePopup()" class="close">✖</span>
+    
+    <h2>FELICES 6 MESES, AMOR ❤️</h2>
+
+    <p>
+      Hoy es un dia muy especial mi amor, cumplimos 6 meses de novios, realmente pasa rapido el tiempo cuando se esta
+      con la persona correcta, gracias por ser tan especial conmigo, por hacerme sentir tan feliz y amado, por apoyarme
+      en todo, por ser unica conmigo.
+    </p>
+
+    <p>
+     Por eso le dedico esta pequena cartita virtual, ya que soy ingeniero en sistemas hahaha.
+      Una disculpa no poder darle un regalo mas bonito, la distancias relamente es complicada pero salimos adelante juntos amor
+      y eso es lo bueno, no nos rendimos, seguimos luchando por nuestro amor.
+    </p>
+
+    <p>
+      Hemos tenido nuestros altibajos, pero lo 
+      importante es que siempre hemos sabido superar cada obstaculo juntos, y eso es lo que me hace sentir tan orgulloso de nosotros.
+    </p>
+
+    <p>
+      La quiero muchísimo, mi amor, y espero que podamos seguir celebrando muchos meses más juntos. ❤️
+    </p>
+
+    <p>
+      PD: El 29 le doy su regalo, carnal(de carne) 😏
+    </p>
+  </div>
+</div>
+
+<!-- CARRUSEL -->
+<div class="wrapper">
+  <div class="track" id="track">
+
+    <div class="row">
+      <div class="card left"><img src="img/2.jpeg"></div>
+      <div class="card right"><img src="img/3.jpeg"></div>
+    </div>
+
+    <div class="row">
+      <div class="card right"><img src="img/4.jpeg"></div>
+      <div class="card left"><img src="img/5.jpeg"></div>
+    </div>
+
+    <div class="row">
+      <div class="card left"><img src="img/6.jpeg"></div>
+      <div class="card right"><img src="img/7.jpeg"></div>
+    </div>
+
+    <div class="row">
+      <div class="card right"><img src="img/8.jpeg"></div>
+      <div class="card left"><img src="img/9.jpeg"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// POPUP
+function openPopup() {
+  document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+// 🔥 DUPLICAR CONTENIDO PARA INFINITO REAL
+const track = document.getElementById("track");
+track.innerHTML += track.innerHTML;
+</script>
+
+</body>
+</html>
