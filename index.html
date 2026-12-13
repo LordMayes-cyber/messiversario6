@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Carousel infinito</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ff">
+<title>Felices 6 meses, amor ❤️</title>
 
 <style>
 body {
@@ -120,6 +122,50 @@ body {
 .left { transform: translateX(-100px); }
 .right { transform: translateX(90px); }
 
+/* TEXTO Y BOTONES */
+body { font-family: Georgia, "Times New Roman", serif; color: #3b2b3a; }
+.center-circle { box-shadow: 0 18px 40px rgba(60,40,70,0.18); }
+.center-circle p { margin: 14px 0; font-size: 17px; }
+.center-circle button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  background: #c2456b;
+  color: #fff;
+  font: 700 15px Georgia, serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.center-circle button:active { transform: scale(0.97); }
+.popup-content {
+  width: min(460px, calc(100vw - 36px));
+  max-height: 86vh;
+  box-sizing: border-box;
+  padding: 30px 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: left;
+}
+.popup-content h2 { margin: 0 34px 18px 0; color: #c2456b; font-size: 24px; line-height: 1.2; }
+.close { top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: none; color: inherit; line-height: 44px; text-align: center; }
+
+/* CELULAR */
+@media (max-width: 760px) {
+  body { height: 100dvh; }
+  .track { gap: 5vw; }
+  .row { gap: 5vw; }
+  .card { width: 43vw; height: 57vw; }
+  .left, .right { transform: none; }
+  .center-circle { width: 52vw; max-width: 230px; height: auto; padding: 12px 12px 18px; }
+  .center-circle img { height: auto; aspect-ratio: 3 / 4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}
+
 </style>
 </head>
 
@@ -128,16 +174,16 @@ body {
 <!-- CUADRO CENTRAL -->
 <div class="center-circle">
   <div>
-    <img src="img/1.jpeg" alt="foto">
+    <img src="img/1.jpeg" alt="Los dos abrazados de noche">
     <p>la mas concentida? 💖</p>
     <button onclick="openPopup()">Ver mensaje</button>
   </div>
 </div>
 
 <!-- POPUP -->
-<div id="popup" class="popup">
+<div id="popup" class="popup" role="dialog" aria-modal="true" aria-label="Mensaje" onclick="if(event.target===this)closePopup()">
   <div class="popup-content">
-    <span onclick="closePopup()" class="close">✖</span>
+    <button type="button" onclick="closePopup()" class="close" aria-label="Cerrar mensaje">✖</button>
     
     <h2>FELICES 6 MESES, AMOR ❤️</h2>
 
@@ -173,23 +219,23 @@ body {
   <div class="track" id="track">
 
     <div class="row">
-      <div class="card left"><img src="img/2.jpeg"></div>
-      <div class="card right"><img src="img/3.jpeg"></div>
+      <div class="card left"><img src="img/2.jpeg" alt="Recuerdo 2 de nosotros"></div>
+      <div class="card right"><img src="img/3.jpeg" alt="Recuerdo 3 de nosotros"></div>
     </div>
 
     <div class="row">
-      <div class="card right"><img src="img/4.jpeg"></div>
-      <div class="card left"><img src="img/5.jpeg"></div>
+      <div class="card right"><img src="img/4.jpeg" alt="Recuerdo 4 de nosotros"></div>
+      <div class="card left"><img src="img/5.jpeg" alt="Recuerdo 5 de nosotros"></div>
     </div>
 
     <div class="row">
-      <div class="card left"><img src="img/6.jpeg"></div>
-      <div class="card right"><img src="img/7.jpeg"></div>
+      <div class="card left"><img src="img/6.jpeg" alt="Recuerdo 6 de nosotros"></div>
+      <div class="card right"><img src="img/7.jpeg" alt="Recuerdo 7 de nosotros"></div>
     </div>
 
     <div class="row">
-      <div class="card right"><img src="img/8.jpeg"></div>
-      <div class="card left"><img src="img/9.jpeg"></div>
+      <div class="card right"><img src="img/8.jpeg" alt="Recuerdo 8 de nosotros"></div>
+      <div class="card left"><img src="img/9.jpeg" alt="Recuerdo 9 de nosotros"></div>
     </div>
 
   </div>
