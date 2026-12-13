@@ -1,260 +1,167 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f6ff">
-<title>Felices 6 meses, amor ❤️</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <title>Seis meses</title>
+  <meta name="description" content="Nuestras fotos pasando despacio, y un mensaje para la más consentida.">
+  <meta property="og:title" content="Seis meses">
+  <meta property="og:description" content="Nuestras fotos pasando despacio, y un mensaje para la más consentida.">
+  <meta property="og:image" content="https://lordmayes-cyber.github.io/messiversario6/img/1.jpeg">
+  <meta property="og:url" content="https://lordmayes-cyber.github.io/messiversario6/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500&display=swap">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+    body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--letra);font-size:18px;line-height:1.65;overflow-wrap:break-word}
+    img{display:block;max-width:100%;height:auto}
+    h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+    h1,h2,h3{font-weight:400;text-wrap:balance}
+    button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+    a{color:inherit;touch-action:manipulation}
+    ::selection{background:var(--acento);color:var(--fondo)}
+    :focus-visible{outline:2px solid var(--acento);outline-offset:4px}
+    .foto button{display:block;width:100%;cursor:zoom-in}
+    .foto img{width:100%}
+    .carta p{text-wrap:pretty}
+    .carta p + p{margin-top:1.15em}
+    .visor{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--visor,var(--fondo));color:var(--visor-tinta,var(--tinta));overflow:hidden}
+    .visor::backdrop{background:var(--visor,var(--fondo))}
+    .pista{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+    .pista::-webkit-scrollbar{display:none}
+    .pista:focus-visible{outline:0}
+    .pista figure{flex:0 0 100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:calc(64px + env(safe-area-inset-top)) 16px calc(76px + env(safe-area-inset-bottom));scroll-snap-align:center;scroll-snap-stop:always}
+    .pista img{width:100%;height:100%;object-fit:contain}
+    .pista figcaption{text-align:center;font-size:17px;line-height:1.4;max-width:34em;margin:0 auto}
+    .mando{position:absolute;width:48px;height:48px;display:grid;place-items:center}
+    .mando svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .mando:disabled{opacity:.25;cursor:default}
+    .cerrar{top:calc(8px + env(safe-area-inset-top));right:8px}
+    .antes{left:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    .luego{right:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    .cuenta{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:15px;line-height:24px;font-variant-numeric:tabular-nums;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 
-<style>
-body {
-  margin: 0;
-  height: 100vh;
-  background: linear-gradient(to bottom, #f7f6ff, #ffffff);
-  overflow: hidden;
-}
-
-/* CUADRO CENTRAL */
-.center-circle {
-  position: absolute;
-  width: 230px;
-  height: 460px;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  background: #ffffff;
-  border-radius: 10px;
-  z-index: 3;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-.center-circle img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-/* POPUP */
-.popup {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.7);
-  z-index: 999;
-  justify-content: center;
-  align-items: center;
-}
-
-.popup-content {
-  text-align: justify;
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  width: 300px;
-  position: relative;
-}
-
-.close {
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  cursor: pointer;
-  font-size: 18px;
-}
-
-/* CONTENEDOR */
-.wrapper {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-}
-
-/* TRACK */
-.track {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  animation: scroll 25s linear infinite;
-}
-
-/* ANIMACIÓN INFINITA REAL */
-@keyframes scroll {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-50%); }
-}
-
-/* FILAS */
-.row {
-  display: flex;
-  justify-content: center;
-  gap: 200px;
-}
-
-/* TARJETAS */
-.card {
-  width: 230px;
-  height: 300px;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-}
-
-.card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* POSICIONES */
-.left { transform: translateX(-100px); }
-.right { transform: translateX(90px); }
-
-/* TEXTO Y BOTONES */
-body { font-family: Georgia, "Times New Roman", serif; color: #3b2b3a; }
-.center-circle { box-shadow: 0 18px 40px rgba(60,40,70,0.18); }
-.center-circle p { margin: 14px 0; font-size: 17px; }
-.center-circle button {
-  border: 0;
-  border-radius: 999px;
-  padding: 12px 22px;
-  background: #c2456b;
-  color: #fff;
-  font: 700 15px Georgia, serif;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.center-circle button:active { transform: scale(0.97); }
-.popup-content {
-  width: min(460px, calc(100vw - 36px));
-  max-height: 86vh;
-  box-sizing: border-box;
-  padding: 30px 26px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  font-size: 17px;
-  line-height: 1.6;
-  text-align: left;
-}
-.popup-content h2 { margin: 0 34px 18px 0; color: #c2456b; font-size: 24px; line-height: 1.2; }
-.close { top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: none; color: inherit; line-height: 44px; text-align: center; }
-
-/* CELULAR */
-@media (max-width: 760px) {
-  body { height: 100dvh; }
-  .track { gap: 5vw; }
-  .row { gap: 5vw; }
-  .card { width: 43vw; height: 57vw; }
-  .left, .right { transform: none; }
-  .center-circle { width: 52vw; max-width: 230px; height: auto; padding: 12px 12px 18px; }
-  .center-circle img { height: auto; aspect-ratio: 3 / 4; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .track { animation: none; }
-}
-
-</style>
+    /* Una sola pantalla: las fotos pasan despacio y el mensaje espera abajo. */
+    :root{--fondo:#fff;--tinta:#3d2430;--acento:#b8405f;--letra:"Zen Maru Gothic",system-ui,sans-serif}
+    .inicio{height:100svh;min-height:560px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+    .rio{display:flex;justify-content:center;gap:12px;padding:0 12px;overflow:hidden;mask-image:linear-gradient(#0000,#000 9%,#000 88%,#0000);-webkit-mask-image:linear-gradient(#0000,#000 9%,#000 88%,#0000)}
+    .columna{flex:0 1 210px;min-width:0}
+    .tira{display:flex;flex-direction:column}
+    .tira figure{padding-bottom:12px}
+    .tira button{display:block;width:100%}
+    .tira img{aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+    .tira figcaption{display:none}
+    .js .columna{animation:baja var(--d) linear infinite;animation-delay:var(--s)}
+    .columna:nth-child(2){animation-direction:reverse!important}
+    @keyframes baja{to{transform:translateY(-50%)}}
+    .rio:hover .columna,.rio:focus-within .columna{animation-play-state:paused}
+    .pie{padding:14px 24px calc(30px + env(safe-area-inset-bottom));text-align:center}
+    h1{font-weight:500;font-size:clamp(34px,9.5vw,50px);line-height:1.15}
+    .pie p{margin-top:4px}
+    .pie button,.pie a{display:inline-block;margin-top:18px;padding:13px 30px;border-radius:99px;background:var(--acento);color:#fff;font-weight:500;text-decoration:none;transition:background .2s}
+    .pie button:active{background:#963049}
+    .mensaje{width:min(540px,100%);max-width:none;max-height:none;height:100dvh;margin:0 auto;border:0;padding:0;background:#fff;color:inherit;overflow-y:auto;overscroll-behavior:contain}
+    .mensaje::backdrop{background:#fff}
+    .mensaje[open]{animation:sube .5s cubic-bezier(.2,.8,.2,1)}
+    @keyframes sube{from{opacity:0;transform:translateY(24px)}}
+    .mensaje .carta{padding:calc(76px + env(safe-area-inset-top)) 26px calc(60px + env(safe-area-inset-bottom))}
+    .mensaje h2{font-weight:500;font-size:28px;line-height:1.25;color:var(--acento);margin-bottom:26px}
+    .mensaje .mando{position:sticky;float:right;top:calc(10px + env(safe-area-inset-top));margin:10px 10px 0 0;background:#fff;border-radius:50%}
+    .mensaje .pd{color:var(--acento)}
+    @media(min-width:900px){.columna:nth-child(n){flex-basis:230px}}
+    @media(prefers-reduced-motion:reduce){.rio{overflow-y:auto}.js .columna{animation:none}}
+  </style>
 </head>
-
 <body>
-
-<!-- CUADRO CENTRAL -->
-<div class="center-circle">
-  <div>
-    <img src="img/1.jpeg" alt="Los dos abrazados de noche">
-    <p>la mas concentida? 💖</p>
-    <button onclick="openPopup()">Ver mensaje</button>
-  </div>
-</div>
-
-<!-- POPUP -->
-<div id="popup" class="popup" role="dialog" aria-modal="true" aria-label="Mensaje" onclick="if(event.target===this)closePopup()">
-  <div class="popup-content">
-    <button type="button" onclick="closePopup()" class="close" aria-label="Cerrar mensaje">✖</button>
-    
-    <h2>FELICES 6 MESES, AMOR ❤️</h2>
-
-    <p>
-      Hoy es un dia muy especial mi amor, cumplimos 6 meses de novios, realmente pasa rapido el tiempo cuando se esta
-      con la persona correcta, gracias por ser tan especial conmigo, por hacerme sentir tan feliz y amado, por apoyarme
-      en todo, por ser unica conmigo.
-    </p>
-
-    <p>
-     Por eso le dedico esta pequena cartita virtual, ya que soy ingeniero en sistemas hahaha.
-      Una disculpa no poder darle un regalo mas bonito, la distancias relamente es complicada pero salimos adelante juntos amor
-      y eso es lo bueno, no nos rendimos, seguimos luchando por nuestro amor.
-    </p>
-
-    <p>
-      Hemos tenido nuestros altibajos, pero lo 
-      importante es que siempre hemos sabido superar cada obstaculo juntos, y eso es lo que me hace sentir tan orgulloso de nosotros.
-    </p>
-
-    <p>
-      La quiero muchísimo, mi amor, y espero que podamos seguir celebrando muchos meses más juntos. ❤️
-    </p>
-
-    <p>
-      PD: El 29 le doy su regalo, carnal(de carne) 😏
-    </p>
-  </div>
-</div>
-
-<!-- CARRUSEL -->
-<div class="wrapper">
-  <div class="track" id="track">
-
-    <div class="row">
-      <div class="card left"><img src="img/2.jpeg" alt="Recuerdo 2 de nosotros"></div>
-      <div class="card right"><img src="img/3.jpeg" alt="Recuerdo 3 de nosotros"></div>
+  <main class="inicio">
+    <div class="rio" aria-label="Nueve fotos de nosotros">
+      <div class="columna" style="--d:64s;--s:-8s"><div class="tira"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo frente a la puerta"><img src="img/1.jpeg" width="960" height="1280" alt="Los dos sonriendo frente a la puerta" style="object-position:50% 50%" decoding="async"></button><figcaption>La más consentida</figcaption></figure><figure class="foto"><button type="button" aria-label="Ver en grande: Ella colgada de la espalda de él en el agua"><img src="img/4.jpeg" width="780" height="1040" alt="Ella colgada de la espalda de él en el agua" style="object-position:50% 50%" decoding="async"></button><figcaption>Al agua</figcaption></figure><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos cachete con cachete de noche"><img src="img/7.jpeg" width="1280" height="960" alt="Los dos cachete con cachete de noche" style="object-position:39% 50%" decoding="async"></button><figcaption>De noche y pegados</figcaption></figure></div></div>
+      <div class="columna" style="--d:78s;--s:-40s"><div class="tira"><figure class="foto"><button type="button" aria-label="Ver en grande: Ella con la mano en la mejilla de él"><img src="img/2.jpeg" width="960" height="1280" alt="Ella con la mano en la mejilla de él" style="object-position:50% 50%" decoding="async"></button><figcaption>Su mano en mi cara</figcaption></figure><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en un juego mecánico, él haciendo caras"><img src="img/5.jpeg" width="780" height="1040" alt="Los dos en un juego mecánico, él haciendo caras" style="object-position:50% 50%" decoding="async"></button><figcaption>Haciendo el payaso</figcaption></figure><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos abrazados junto al mural"><img src="img/8.jpeg" width="960" height="1280" alt="Los dos abrazados junto al mural" style="object-position:50% 50%" decoding="async"></button><figcaption>Bien juntitos</figcaption></figure></div></div>
+      <div class="columna" style="--d:70s;--s:-22s"><div class="tira"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en la mesa con sushi"><img src="img/3.jpeg" width="780" height="1040" alt="Los dos en la mesa con sushi" style="object-position:50% 50%" decoding="async"></button><figcaption>Sushi para dos</figcaption></figure><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos de noche en la feria"><img src="img/6.jpeg" width="960" height="1280" alt="Los dos de noche en la feria" style="object-position:50% 50%" decoding="async"></button><figcaption>Una noche de feria</figcaption></figure><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo en la feria"><img src="img/9.jpeg" width="780" height="1040" alt="Los dos sonriendo en la feria" style="object-position:50% 50%" decoding="async"></button><figcaption>Esa sonrisa suya</figcaption></figure></div></div>
     </div>
-
-    <div class="row">
-      <div class="card right"><img src="img/4.jpeg" alt="Recuerdo 4 de nosotros"></div>
-      <div class="card left"><img src="img/5.jpeg" alt="Recuerdo 5 de nosotros"></div>
+    <div class="pie">
+      <h1>Seis meses</h1>
+      <p>¿La más consentida? Usted.</p>
+      <button type="button" id="ver">Ver mensaje</button>
     </div>
+  </main>
 
-    <div class="row">
-      <div class="card left"><img src="img/6.jpeg" alt="Recuerdo 6 de nosotros"></div>
-      <div class="card right"><img src="img/7.jpeg" alt="Recuerdo 7 de nosotros"></div>
+  <dialog class="mensaje" id="mensaje" aria-label="Mensaje">
+    <button class="mando" type="button" id="fuera" aria-label="Cerrar mensaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="carta">
+      <h2>Felices 6 meses, amor ❤️</h2>
+      <p>Hoy es un dia muy especial mi amor, cumplimos 6 meses de novios, realmente pasa rapido el tiempo cuando se esta con la persona correcta, gracias por ser tan especial conmigo, por hacerme sentir tan feliz y amado, por apoyarme en todo, por ser unica conmigo.</p>
+      <p>Por eso le dedico esta pequena cartita virtual, ya que soy ingeniero en sistemas hahaha. Una disculpa no poder darle un regalo mas bonito, la distancias relamente es complicada pero salimos adelante juntos amor y eso es lo bueno, no nos rendimos, seguimos luchando por nuestro amor.</p>
+      <p>Hemos tenido nuestros altibajos, pero lo importante es que siempre hemos sabido superar cada obstaculo juntos, y eso es lo que me hace sentir tan orgulloso de nosotros.</p>
+      <p>La quiero muchísimo, mi amor, y espero que podamos seguir celebrando muchos meses más juntos. ❤️</p>
+      <p class="pd">PD: El 29 le doy su regalo, carnal(de carne) 😏</p>
     </div>
+  </dialog>
+  <noscript><style>.mensaje{display:block;position:static;height:auto}</style></noscript>
 
-    <div class="row">
-      <div class="card right"><img src="img/8.jpeg" alt="Recuerdo 8 de nosotros"></div>
-      <div class="card left"><img src="img/9.jpeg" alt="Recuerdo 9 de nosotros"></div>
-    </div>
+  <dialog class="visor" id="visor" aria-label="Nuestras fotos en grande">
+    <div class="pista" id="pista" tabindex="0" aria-label="Deslice para ver más fotos"></div>
+    <button class="mando cerrar" type="button" id="cerrar" aria-label="Cerrar" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="mando antes" type="button" id="antes" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="cuenta" id="cuenta" aria-live="polite"></p>
+    <button class="mando luego" type="button" id="luego" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </dialog>
 
-  </div>
-</div>
+  <script>
+    const $ = id => document.getElementById(id);
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    document.documentElement.classList.add('js');
 
-<script>
-// POPUP
-function openPopup() {
-  document.getElementById("popup").style.display = "flex";
-}
+    /* Visor: toque una foto para verla en grande */
+    const visor = $('visor'), pista = $('pista'), fotos = [...document.querySelectorAll('.foto')];
+    let actual = 0, espera;
+    fotos.forEach((f, i) => {
+      const de = f.querySelector('img'), s = document.createElement('figure'), pie = document.createElement('figcaption'), img = new Image(de.width, de.height);
+      img.alt = de.alt; img.loading = 'lazy'; img.src = de.getAttribute('src');
+      pie.textContent = f.querySelector('figcaption')?.textContent ?? '';
+      s.append(img, pie); pista.append(s);
+      f.querySelector('button')?.addEventListener('click', () => verFoto(i));
+    });
+    function pintar(i) {
+      actual = i; $('cuenta').textContent = `${i + 1} de ${fotos.length}`;
+      $('antes').disabled = i === 0; $('luego').disabled = i === fotos.length - 1;
+    }
+    function ir(i, suave) {
+      i = Math.max(0, Math.min(fotos.length - 1, i));
+      pista.scrollTo({ left: i * pista.clientWidth, behavior: suave && !quieto.matches ? 'smooth' : 'instant' });
+      pintar(i);
+    }
+    function verFoto(i) { visor.showModal(); ir(i, false); }
+    pista.addEventListener('scroll', () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => { if (visor.open) pintar(Math.round(pista.scrollLeft / pista.clientWidth)); }, 90);
+    }, { passive: true });
+    $('antes').onclick = () => ir(actual - 1, true);
+    $('luego').onclick = () => ir(actual + 1, true);
+    $('cerrar').onclick = () => visor.close();
+    visor.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1, true); }
+    });
+    addEventListener('resize', () => { if (visor.open) ir(actual, false); });
+    document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => verFoto(b.dataset.ver - 1)));
 
-function closePopup() {
-  document.getElementById("popup").style.display = "none";
-}
-
-// 🔥 DUPLICAR CONTENIDO PARA INFINITO REAL
-const track = document.getElementById("track");
-track.innerHTML += track.innerHTML;
-</script>
-
+    /* Cada columna se repite una vez para que el paso no tenga cortes */
+    if (!quieto.matches) document.querySelectorAll('.tira').forEach(t => {
+      [...t.children].forEach(f => {
+        const c = f.cloneNode(true), i = fotos.indexOf(f);
+        c.classList.remove('foto'); c.classList.add('copia'); c.setAttribute('aria-hidden', 'true');
+        c.querySelector('button').tabIndex = -1; c.querySelector('button').addEventListener('click', () => verFoto(i));
+        t.append(c);
+      });
+    });
+    $('ver').onclick = () => { $('mensaje').showModal(); $('mensaje').scrollTop = 0; };
+    $('fuera').onclick = () => $('mensaje').close();
+  </script>
 </body>
 </html>
